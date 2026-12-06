@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=22">
+    <link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body>
 
@@ -187,29 +187,40 @@
             <div class="preview-glow" aria-hidden="true"></div>
             <div class="preview-container">
                 <span class="section-tag reveal visible" data-tr="preview.tag">动效预览</span>
-                <h2 class="section-title reveal visible" data-tr="preview.title">三段动效，<span class="gradient-text">点一下就能看</span></h2>
-                <p class="section-desc reveal visible" data-tr="preview.desc">用网页复刻翻页、抽牌与启动的过渡节奏，随时重播</p>
-                <div class="preview-stage" id="previewStage">
-                    <div class="preview-frame" id="previewFrame">
-                        <div class="preview-strip" id="previewStrip">
-                            <article class="pcard pcard-1"><span class="pcard-idx">01</span><h5>深空回声</h5><span class="pcard-tag">ECHO DEEP</span></article>
-                            <article class="pcard pcard-2"><span class="pcard-idx">02</span><h5>霓虹漂移</h5><span class="pcard-tag">NEON DRIFT</span></article>
-                            <article class="pcard pcard-3"><span class="pcard-idx">03</span><h5>雾港列车</h5><span class="pcard-tag">MIST LINE</span></article>
-                            <article class="pcard pcard-4"><span class="pcard-idx">04</span><h5>像素远征</h5><span class="pcard-tag">PIXEL RUN</span></article>
-                            <article class="pcard pcard-5"><span class="pcard-idx">05</span><h5>孤岛协议</h5><span class="pcard-tag">ISLE PACT</span></article>
-                            <article class="pcard pcard-6"><span class="pcard-idx">06</span><h5>极夜信标</h5><span class="pcard-tag">NIGHT BEACON</span></article>
+                <h2 class="section-title reveal visible" data-tr="preview.title">实机动效，<span class="gradient-text">在这里重放</span></h2>
+                <p class="section-desc reveal visible" data-tr="preview.desc">按 v1.0.11 的真实节奏复刻：桌面唤出 → 整窗翻页 → 抽牌转盘 → 随机启动</p>
+
+                <div class="demo">
+                    <div class="demo-screen" id="demoScreen">
+                        <div class="demo-wallpaper" aria-hidden="true"></div>
+
+                        <div class="demo-deck" id="demoDeck">
+                            <div class="demo-deck-bar">
+                                <span class="demo-logo"><i></i>LUMADECK</span>
+                                <span class="demo-search"></span>
+                                <span class="demo-clock">21:40</span>
+                            </div>
+                            <div class="demo-deck-grid" id="demoGrid"></div>
                         </div>
-                        <div class="preview-overlay" id="previewOverlay">
-                            <span class="preview-dot"></span>
+
+                        <div class="demo-strip" id="demoStrip">
+                            <div class="demo-strip-track" id="demoTrack"></div>
+                        </div>
+
+                        <div class="demo-toast" id="demoToast">
+                            <span class="demo-dot"></span>
                             <span data-tr="preview.launching">启动中…</span>
                         </div>
+                        <div class="demo-ghost" id="demoGhost" aria-hidden="true"></div>
                     </div>
-                    <p class="preview-hint" data-tr="preview.hint">选择下方动效开始预览</p>
-                </div>
-                <div class="preview-controls">
-                    <button type="button" class="preview-btn is-active" data-effect="draw" data-tr="preview.draw">抽牌转盘</button>
-                    <button type="button" class="preview-btn" data-effect="flip" data-tr="preview.flip">翻页转场</button>
-                    <button type="button" class="preview-btn" data-effect="launch" data-tr="preview.launch">随机启动</button>
+
+                    <div class="demo-controls">
+                        <button type="button" class="preview-btn is-active" data-demo="all" data-tr="preview.all">完整流程</button>
+                        <button type="button" class="preview-btn" data-demo="flip" data-tr="preview.flip">翻页转场</button>
+                        <button type="button" class="preview-btn" data-demo="draw" data-tr="preview.draw">抽牌转盘</button>
+                        <button type="button" class="preview-btn" data-demo="launch" data-tr="preview.launch">随机启动</button>
+                    </div>
+                    <p class="demo-step" id="demoStep" data-tr="preview.step.idle">点「完整流程」看一遍全部动效</p>
                 </div>
             </div>
         </section>
@@ -281,7 +292,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=22"></script>
+    <script src="script.js?v=23"></script>
 
 
 
