@@ -461,7 +461,6 @@
         zh: {
             'nav.home': '首页', 'nav.features': '特性', 'nav.showcase': '界面', 'nav.download': '下载',
             'nav.cta': '立即下载', 'nav.menu': '菜单', 'nav.language': '语言',
-            'nav.preview': '预览',
             'nav.moreWorks': '进入作者主页',
             'backToTop': '回到顶部',
             'hero.badge': 'v1.0.11 正式发布 · Windows x64',
@@ -480,18 +479,6 @@
             'showcase.01.title': '翻页转场', 'showcase.01.desc': '整窗画面在桌面上横向压扁再展开，独立覆盖层播放，消除缩放真实窗口带来的卡顿',
             'showcase.02.title': '抽牌转盘', 'showcase.02.desc': '776×268 长条窗口浮现在屏幕正中，卡片平移到停，扫一眼就能选定要玩的游戏',
             'showcase.03.title': '随机启动', 'showcase.03.desc': '抽到的卡片带着启动提示平移滑入，交给 Deck 决定今晚玩什么',
-            'preview.tag': '动效预览',
-            'preview.title': '实机动效，<span class="gradient-text">在这里重放</span>',
-            'preview.desc': '按 v1.0.11 的真实节奏复刻：桌面唤出 → 整窗翻页 → 抽牌转盘 → 随机启动',
-            'preview.all': '完整流程',
-            'preview.draw': '抽牌转盘', 'preview.flip': '翻页转场', 'preview.launch': '随机启动',
-            'preview.launching': '启动中…',
-            'preview.step.idle': '点「完整流程」看一遍全部动效',
-            'preview.step.reveal': '① 桌面唤出 Deck 窗口',
-            'preview.step.flip': '② 整窗横向压扁再展开，翻到下一页',
-            'preview.step.draw': '③ 776×268 转盘淡入放大，卡片平移到停',
-            'preview.step.launch': '④ 抽到的卡片放大淡出，交给游戏',
-            'preview.step.done': '播放完毕，可重复点播',
             'fb.close': '关闭反馈面板', 'fb.category': '反馈类型', 'fb.title': '问题反馈',
             'fb.desc': '遇到 Bug 或有新想法？告诉我们，帮助 LumaDeck 变得更好。',
             'fb.cat.bug': 'Bug 反馈', 'fb.cat.idea': '功能建议', 'fb.cat.other': '其他',
@@ -511,7 +498,6 @@
         en: {
             'nav.home': 'Home', 'nav.features': 'Features', 'nav.showcase': 'Interface', 'nav.download': 'Download',
             'nav.cta': 'Download', 'nav.menu': 'Menu', 'nav.language': 'Language',
-            'nav.preview': 'Preview',
             'nav.moreWorks': "Visit author's homepage",
             'backToTop': 'Back to top',
             'hero.badge': 'v1.0.11 Released · Windows x64',
@@ -530,18 +516,6 @@
             'showcase.01.title': 'Page-Turn Overlay', 'showcase.01.desc': 'The whole window squashes horizontally and unfolds again on an independent overlay, removing the stutter of scaling real windows.',
             'showcase.02.title': 'Draw Carousel', 'showcase.02.desc': 'A fixed 776×268 strip window fades in at the center of the screen; cards glide to a stop so you can pick at a glance.',
             'showcase.03.title': 'Random Launch', 'showcase.03.desc': 'The drawn card slides in with the launch prompt, letting the Deck decide what you play tonight.',
-            'preview.tag': 'Motion Preview',
-            'preview.title': 'Real transitions, <span class="gradient-text">replayed here</span>',
-            'preview.desc': 'Replicating the v1.0.11 timing: desktop reveal → full-window flip → card draw → random launch',
-            'preview.all': 'Full sequence',
-            'preview.draw': 'Draw Carousel', 'preview.flip': 'Page Flip', 'preview.launch': 'Random Launch',
-            'preview.launching': 'Launching…',
-            'preview.step.idle': 'Press “Full sequence” to watch everything',
-            'preview.step.reveal': '① Deck window revealed on the desktop',
-            'preview.step.flip': '② The whole window squashes flat and unfolds to the next page',
-            'preview.step.draw': '③ The 776×268 strip fades in and cards glide to a stop',
-            'preview.step.launch': '④ The drawn card scales up and fades out into the game',
-            'preview.step.done': 'Done — replay any time',
             'fb.close': 'Close feedback panel', 'fb.category': 'Feedback type', 'fb.title': 'Feedback',
             'fb.desc': 'Found a bug or have an idea? Tell us and help make LumaDeck better.',
             'fb.cat.bug': 'Bug Report', 'fb.cat.idea': 'Feature Request', 'fb.cat.other': 'Other',
@@ -566,7 +540,7 @@
         en: { entry: 'Feedback', submit: 'Submit', done: 'Success' },
     };
 
-    const HTML_KEYS = new Set(['hero.title', 'features.title', 'showcase.title', 'preview.title']);
+    const HTML_KEYS = new Set(['hero.title', 'features.title', 'showcase.title']);
     let currentLang = 'zh';
 
     function t(key, vars) {
@@ -1131,190 +1105,6 @@ function initFeedback() {
             .finally(() => clearTimeout(timer));
     }
 
-/* ---------- 动效预览（实机演示） ---------- */
-    // 按 v1.0.11 的真实节奏复刻：桌面唤出 → 整窗翻页 → 抽牌转盘 → 随机启动
-    const DEMO_GAMES = [
-        { name: '深空回声', tag: 'ECHO DEEP', g: 1 },
-        { name: '霓虹漂移', tag: 'NEON DRIFT', g: 2 },
-        { name: '雾港列车', tag: 'MIST LINE', g: 3 },
-        { name: '像素远征', tag: 'PIXEL RUN', g: 4 },
-        { name: '孤岛协议', tag: 'ISLE PACT', g: 5 },
-        { name: '极夜信标', tag: 'NIGHT BEACON', g: 6 },
-    ];
-
-    function initPreview() {
-        const screen = document.getElementById('demoScreen');
-        const deck = document.getElementById('demoDeck');
-        const grid = document.getElementById('demoGrid');
-        const strip = document.getElementById('demoStrip');
-        const track = document.getElementById('demoTrack');
-        const toast = document.getElementById('demoToast');
-        const ghost = document.getElementById('demoGhost');
-        const stepEl = document.getElementById('demoStep');
-        const buttons = Array.from(document.querySelectorAll('.preview-btn[data-demo]'));
-        if (!screen || !deck || !grid || !strip || !track) return;
-
-        // 两页卡片，翻页时切换
-        const pageA = DEMO_GAMES.concat(DEMO_GAMES.slice(0, 2));
-        const pageB = DEMO_GAMES.slice(2).concat(DEMO_GAMES.slice(0, 4));
-        const cardHtml = (game, page) => `
-            <article class="demo-card g${game.g}" data-page="${page}">
-                <span class="demo-card-name">${game.name}</span>
-            </article>`;
-        grid.innerHTML = pageA.map((game) => cardHtml(game, 0)).join('')
-            + pageB.map((game) => cardHtml(game, 1)).join('');
-        track.innerHTML = DEMO_GAMES.map((game) => `
-            <article class="demo-mini g${game.g}">
-                <span class="demo-mini-name">${game.name}</span>
-                <span class="demo-mini-tag">${game.tag}</span>
-            </article>`).join('');
-
-        const minis = Array.from(track.children);
-
-        // 776×268 转盘按容器宽度等比缩放，保持真实比例
-        const fitStrip = () => {
-            // 转盘约为桌面宽度的 2/3，贴近 776×268 在真实屏幕上的占比
-            const scale = Math.min(1, (screen.clientWidth * 0.68) / 776);
-            strip.style.setProperty('--k', scale.toFixed(4));
-        };
-        fitStrip();
-        window.addEventListener('resize', fitStrip);
-
-        const stepSize = () => {
-            const gap = parseFloat(getComputedStyle(track).columnGap) || 10;
-            return minis[0].offsetWidth + gap;
-        };
-
-        let token = 0;
-        const guard = (my) => { if (my !== token) throw new Error('cancel'); };
-        const wait = async (ms, my) => { await sleep(ms); guard(my); };
-
-        const setStep = (key) => { if (stepEl) stepEl.textContent = t(key); };
-        const setActive = (name) => {
-            buttons.forEach((btn) => btn.classList.toggle('is-active', btn.dataset.demo === name));
-        };
-
-        function reset() {
-            deck.classList.remove('is-live', 'is-flipping');
-            strip.classList.remove('is-live');
-            toast.classList.remove('is-visible');
-            grid.classList.remove('is-page-b');
-            ghost.className = 'demo-ghost';
-            ghost.removeAttribute('style');
-            track.style.transition = 'none';
-            track.style.transform = 'translateX(0px)';
-            void track.offsetWidth; // 强制回流，保证下一次过渡从起点开始
-            track.style.transition = '';
-            minis.forEach((mini) => mini.classList.remove('is-picked', 'is-dim'));
-        }
-
-        // 翻页：整窗压扁，压扁瞬间切到下一页，再展开
-        async function flipPage(my) {
-            setStep('preview.step.flip');
-            deck.classList.add('is-flipping');
-            await wait(330, my);
-            grid.classList.toggle('is-page-b');
-            await wait(470, my);
-            deck.classList.remove('is-flipping');
-        }
-
-        // 抽牌：转盘淡入放大，卡片平移到随机一张停住
-        async function drawCard(my) {
-            setStep('preview.step.draw');
-            const index = Math.floor(Math.random() * minis.length);
-            minis.forEach((mini, i) => mini.classList.toggle('is-dim', i !== index));
-            minis[index].classList.add('is-picked');
-            strip.classList.add('is-live');
-            await wait(140, my);
-            track.style.transform = `translateX(${-index * stepSize()}px)`;
-            await wait(1000, my);
-            return index;
-        }
-
-        // 启动：卡片上浮放大，启动提示出现，随后淡出
-        async function launchCard(my, index) {
-            setStep('preview.step.launch');
-            const picked = minis[index] || minis[0];
-            const host = screen.getBoundingClientRect();
-            const rect = picked.getBoundingClientRect();
-            const tone = picked.className.match(/\bg\d\b/);
-            ghost.className = `demo-ghost${tone ? ' ' + tone[0] : ''}`;
-            ghost.style.left = `${rect.left - host.left}px`;
-            ghost.style.top = `${rect.top - host.top}px`;
-            ghost.style.width = `${rect.width}px`;
-            ghost.style.height = `${rect.height}px`;
-
-            requestAnimationFrame(() => ghost.classList.add('is-flying'));
-            toast.classList.add('is-visible');
-            await wait(460, my);
-            toast.classList.remove('is-visible');
-            picked.classList.add('is-dim');
-            ghost.classList.add('is-out');
-            await wait(520, my);
-            strip.classList.remove('is-live');
-            ghost.className = 'demo-ghost';
-            ghost.removeAttribute('style');
-        }
-
-        async function playAll(my) {
-            reset();
-            setStep('preview.step.reveal');
-            await wait(90, my);
-            deck.classList.add('is-live');
-            await wait(820, my);
-            await flipPage(my);
-            await wait(240, my);
-            const index = await drawCard(my);
-            await wait(220, my);
-            await launchCard(my, index);
-            setStep('preview.step.done');
-        }
-
-        async function playOne(kind, my) {
-            reset();
-            setStep('preview.step.reveal');
-            deck.classList.add('is-live');
-            await wait(620, my);
-            if (kind === 'flip') {
-                await flipPage(my);
-            } else if (kind === 'draw') {
-                await drawCard(my);
-            } else {
-                const index = await drawCard(my);
-                await wait(120, my);
-                await launchCard(my, index);
-            }
-            setStep('preview.step.done');
-        }
-
-        async function play(kind) {
-            const my = ++token;
-            setActive(kind);
-            try {
-                if (kind === 'all') await playAll(my);
-                else await playOne(kind, my);
-            } catch (err) {
-                if (!err || err.message !== 'cancel') console.warn(err);
-            }
-        }
-
-        buttons.forEach((btn) => {
-            btn.addEventListener('click', () => play(btn.dataset.demo));
-        });
-
-        // 滚动进入视口时自动完整播放一次
-        if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-                    observer.disconnect();
-                    if (!motionReduce) setTimeout(() => play('all'), 420);
-                });
-            }, { threshold: 0.5 });
-            observer.observe(screen);
-        }
-    }
-
 /* ---------- 初始化 ---------- */
     function init() {
         // 语言与菜单需在启动动画打字前应用，保证标题用当前语言
@@ -1334,7 +1124,6 @@ function initFeedback() {
         initNavCta();
         initFeedback();
         initDownloadLinks();
-        initPreview();
     }
 
     // 如果 DOM 已就绪
