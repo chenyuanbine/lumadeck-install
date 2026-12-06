@@ -1,8 +1,0 @@
-name = "lumadeck"
-pages_build_output_dir = "dist"
-compatibility_date = "2026-11-29"
-
-# 先执行 npx wrangler kv namespace create FEEDBACK，把返回的 id 填到下面
-[[kv_namespaces]]
-binding = "FEEDBACK"
-id = "在这里填 KV 命名空间 id"
