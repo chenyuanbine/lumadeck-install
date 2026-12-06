@@ -461,6 +461,7 @@
         zh: {
             'nav.home': '首页', 'nav.features': '特性', 'nav.showcase': '界面', 'nav.download': '下载',
             'nav.cta': '立即下载', 'nav.menu': '菜单', 'nav.language': '语言',
+            'nav.preview': '预览',
             'nav.moreWorks': '进入作者主页',
             'backToTop': '回到顶部',
             'hero.badge': 'v1.0.11 正式发布 · Windows x64',
@@ -479,6 +480,12 @@
             'showcase.01.title': '翻页转场', 'showcase.01.desc': '整窗画面在桌面上横向压扁再展开，独立覆盖层播放，消除缩放真实窗口带来的卡顿',
             'showcase.02.title': '抽牌转盘', 'showcase.02.desc': '776×268 长条窗口浮现在屏幕正中，卡片平移到停，扫一眼就能选定要玩的游戏',
             'showcase.03.title': '随机启动', 'showcase.03.desc': '抽到的卡片带着启动提示平移滑入，交给 Deck 决定今晚玩什么',
+            'preview.tag': '动效预览',
+            'preview.title': '三段动效，<span class="gradient-text">点一下就能看</span>',
+            'preview.desc': '用网页复刻翻页、抽牌与启动的过渡节奏，随时重播',
+            'preview.hint': '选择下方动效开始预览',
+            'preview.draw': '抽牌转盘', 'preview.flip': '翻页转场', 'preview.launch': '随机启动',
+            'preview.launching': '启动中…',
             'fb.close': '关闭反馈面板', 'fb.category': '反馈类型', 'fb.title': '问题反馈',
             'fb.desc': '遇到 Bug 或有新想法？告诉我们，帮助 LumaDeck 变得更好。',
             'fb.cat.bug': 'Bug 反馈', 'fb.cat.idea': '功能建议', 'fb.cat.other': '其他',
@@ -498,6 +505,7 @@
         en: {
             'nav.home': 'Home', 'nav.features': 'Features', 'nav.showcase': 'Interface', 'nav.download': 'Download',
             'nav.cta': 'Download', 'nav.menu': 'Menu', 'nav.language': 'Language',
+            'nav.preview': 'Preview',
             'nav.moreWorks': "Visit author's homepage",
             'backToTop': 'Back to top',
             'hero.badge': 'v1.0.11 Released · Windows x64',
@@ -516,6 +524,12 @@
             'showcase.01.title': 'Page-Turn Overlay', 'showcase.01.desc': 'The whole window squashes horizontally and unfolds again on an independent overlay, removing the stutter of scaling real windows.',
             'showcase.02.title': 'Draw Carousel', 'showcase.02.desc': 'A fixed 776×268 strip window fades in at the center of the screen; cards glide to a stop so you can pick at a glance.',
             'showcase.03.title': 'Random Launch', 'showcase.03.desc': 'The drawn card slides in with the launch prompt, letting the Deck decide what you play tonight.',
+            'preview.tag': 'Motion Preview',
+            'preview.title': 'Three transitions, <span class="gradient-text">one click away</span>',
+            'preview.desc': 'Page flip, card draw and launch, replicated in the browser — replay any time.',
+            'preview.hint': 'Pick an effect below to start',
+            'preview.draw': 'Draw Carousel', 'preview.flip': 'Page Flip', 'preview.launch': 'Random Launch',
+            'preview.launching': 'Launching…',
             'fb.close': 'Close feedback panel', 'fb.category': 'Feedback type', 'fb.title': 'Feedback',
             'fb.desc': 'Found a bug or have an idea? Tell us and help make LumaDeck better.',
             'fb.cat.bug': 'Bug Report', 'fb.cat.idea': 'Feature Request', 'fb.cat.other': 'Other',
@@ -540,7 +554,7 @@
         en: { entry: 'Feedback', submit: 'Submit', done: 'Success' },
     };
 
-    const HTML_KEYS = new Set(['hero.title', 'features.title', 'showcase.title']);
+    const HTML_KEYS = new Set(['hero.title', 'features.title', 'showcase.title', 'preview.title']);
     let currentLang = 'zh';
 
     function t(key, vars) {
@@ -1105,6 +1119,108 @@ function initFeedback() {
             .finally(() => clearTimeout(timer));
     }
 
+/* ---------- 动效预览 ---------- */
+    // 用网页复刻翻页 / 抽牌 / 启动三段过渡，按钮随时重播
+    function initPreview() {
+        const stage = document.getElementById('previewStage');
+        const frame = document.getElementById('previewFrame');
+        const strip = document.getElementById('previewStrip');
+        const overlay = document.getElementById('previewOverlay');
+        const buttons = Array.from(document.querySelectorAll('.preview-btn'));
+        if (!stage || !frame || !strip) return;
+
+        const cards = Array.from(strip.children);
+        let busy = false;
+
+        const stepSize = () => {
+            const gap = parseFloat(getComputedStyle(strip).columnGap) || 16;
+            return cards[0].offsetWidth + gap;
+        };
+
+        const reset = () => {
+            strip.style.transition = 'none';
+            strip.style.transform = 'translateX(0px)';
+            cards.forEach((card) => card.classList.remove('is-picked', 'is-dim', 'is-launching'));
+            overlay.classList.remove('is-visible');
+            frame.classList.remove('is-flip');
+            void strip.offsetWidth; // 强制回流，保证下次过渡从起点开始
+            strip.style.transition = '';
+        };
+
+        const setActive = (name) => {
+            buttons.forEach((btn) => btn.classList.toggle('is-active', btn.dataset.effect === name));
+        };
+
+        const centerOn = (index) => {
+            strip.style.transform = `translateX(${-index * stepSize()}px)`;
+        };
+
+        async function playDraw() {
+            reset();
+            setActive('draw');
+            const index = Math.floor(Math.random() * cards.length);
+            cards.forEach((card, i) => card.classList.toggle('is-dim', i !== index));
+            cards[index].classList.add('is-picked');
+            requestAnimationFrame(() => centerOn(index));
+            await sleep(1050);
+        }
+
+        async function playFlip() {
+            reset();
+            setActive('flip');
+            const index = Math.floor(Math.random() * cards.length);
+            frame.classList.add('is-flip');
+            // 画面压扁的瞬间换一张卡，模拟翻到另一页
+            setTimeout(() => cards[index].classList.add('is-picked'), 420);
+            await sleep(1120);
+            cards[index].classList.remove('is-picked');
+        }
+
+        async function playLaunch() {
+            reset();
+            setActive('launch');
+            const index = Math.floor(Math.random() * cards.length);
+            cards.forEach((card, i) => card.classList.toggle('is-dim', i !== index));
+            centerOn(index);
+            await sleep(760);
+            cards[index].classList.add('is-picked');
+            overlay.classList.add('is-visible');
+            await sleep(560);
+            overlay.classList.remove('is-visible');
+            cards[index].classList.add('is-launching');
+            await sleep(620);
+            reset();
+        }
+
+        const effects = { draw: playDraw, flip: playFlip, launch: playLaunch };
+
+        async function run(name) {
+            if (busy) return;
+            busy = true;
+            try {
+                await effects[name]();
+            } finally {
+                busy = false;
+            }
+        }
+
+        buttons.forEach((btn) => {
+            btn.addEventListener('click', () => run(btn.dataset.effect));
+        });
+
+        // 滚动到该板块时自动播一次抽牌
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    observer.disconnect();
+                    if (!motionReduce) setTimeout(() => run('draw'), 320);
+                });
+            }, { threshold: 0.45 });
+            observer.observe(stage);
+        }
+    }
+
 /* ---------- 初始化 ---------- */
     function init() {
         // 语言与菜单需在启动动画打字前应用，保证标题用当前语言
@@ -1124,6 +1240,7 @@ function initFeedback() {
         initNavCta();
         initFeedback();
         initDownloadLinks();
+        initPreview();
     }
 
     // 如果 DOM 已就绪
