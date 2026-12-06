@@ -793,14 +793,13 @@ function initFeedback() {
         openModal();
         modal.classList.add('is-entering');
         submitBtn.scrollIntoView({ block: 'center' });
-        await sleep(560);
 
+        // 面板已直接就位，按钮立刻滑向提交按钮，不再原地停顿
         const target = submitBtn.getBoundingClientRect();
         const targetStyle = getComputedStyle(submitBtn);
         btn.style.borderRadius = targetStyle.borderRadius;
         // 阴影同步为真实按钮，交接时视觉完全一致
         btn.style.boxShadow = targetStyle.boxShadow;
-        btn.classList.add('is-morphing');
         overlay.style.opacity = '0';
         setTimeout(() => overlay.remove(), 420);
         document.body.classList.remove('is-feedback-transit');
@@ -813,7 +812,11 @@ function initFeedback() {
             height: target.height,
         });
         placeAt(width);
-        await sleep(420);
+
+        // 等滑行结束（.transit-btn 的 left/top 过渡为 0.62s）
+        await sleep(660);
+        btn.classList.add('is-morphing');
+        await sleep(120);
 
         // 1. 光标绝对定位在文字之间，不参与字符排版
         const typing = document.createElement('span');

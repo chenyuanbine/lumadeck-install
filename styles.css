@@ -1720,6 +1720,13 @@ a.nav-cta {
     opacity: 1;
 }
 
+/* 从「问题反馈」按钮过渡进场时，面板直接落在最终位置，
+   由悬浮按钮滑入，避免按钮先停在原地再移动 */
+.feedback-modal.is-open.is-entering .feedback-panel {
+    transform: none;
+    transition: opacity 0.25s ease;
+}
+
 .feedback-close {
     /* 固定在视口右上角：面板或页面滚动都不影响它 */
     position: fixed;

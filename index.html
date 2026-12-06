@@ -7,12 +7,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20">
+    <link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
 
     <!-- 启动动画层 -->
-    <div class="splash-screen" id="splash">
+    <div class="splash-screen hidden" id="splash">
         <div class="splash-bg">
             <div class="splash-orb orb-1"></div>
             <div class="splash-orb orb-2"></div>
@@ -58,7 +58,6 @@
                     <a href="#hero" class="nav-link active" data-tr="nav.home">首页</a>
                     <a href="#features" class="nav-link" data-tr="nav.features">特性</a>
                     <a href="#showcase" class="nav-link" data-tr="nav.showcase">界面</a>
-                    <a href="https://github.com/chenyuanbine/lumadeck-install/releases/download/v1.0.11/LumaDeck-win-x64-v1.0.11.zip" class="nav-link" download="" data-tr="nav.download">下载</a>
                 </div>
                 <a class="nav-cta is-hidden" href="https://github.com/chenyuanbine/lumadeck-install/releases/download/v1.0.11/LumaDeck-win-x64-v1.0.11.zip" download="" data-tr="nav.cta">立即下载</a>
                 <div class="nav-menu" id="navMenu">
@@ -92,11 +91,8 @@
                     <span class="badge-dot"></span>
                     <span data-tr="hero.badge">v1.0.11 正式发布 · Windows x64</span>
                 </div>
-                <h1 class="hero-title reveal visible" data-tr="hero.title" data-typed="1"><span class="char typed">把</span><span class="gradient-text"><span class="char typed">整</span><span class="char typed">个</span><span class="char typed">游</span><span class="char typed">戏</span><span class="char typed">库</span></span><br><span class="char typed">收</span><span class="char typed">进</span><span class="char typed">一</span><span class="char typed">块</span><span class="char char-space typed">&nbsp;</span><span class="char typed">D</span><span class="char typed">e</span><span class="char typed">c</span><span class="char typed">k</span><span class="type-caret" aria-hidden="true"></span></h1>
-                <p class="hero-desc reveal visible" data-tr="hero.desc">
-                    LumaDeck 是一款为 Windows 打造的原生游戏启动器。自动扫描 Steam、Epic
-                    与注册表里的游戏，以卡片形式集中呈现；点一下直接启动，也可以抽一张牌，让 Deck 决定今晚玩什么。
-                </p>
+                <h1 class="hero-title reveal visible" data-tr="hero.title" data-typed="1">把<span class="gradient-text">整个游戏库</span><br>收进一块 Deck</h1>
+                <p class="hero-desc reveal visible" data-tr="hero.desc">LumaDeck 是一款为 Windows 打造的原生游戏启动器。自动扫描 Steam、Epic 与注册表里的游戏，以卡片形式集中呈现；点一下直接启动，也可以抽一张牌，让 Deck 决定今晚玩什么。</p>
                 <div class="hero-actions reveal visible">
                     <a class="btn btn-primary" href="https://github.com/chenyuanbine/lumadeck-install/releases/download/v1.0.11/LumaDeck-win-x64-v1.0.11.zip" download="">
                         <span data-tr="hero.download">立即下载</span>
@@ -252,11 +248,12 @@
         </div>
     </div>
 
-    <script src="script.js?v=20"></script>
+    <script src="script.js?v=21"></script>
 
 
 
 
 
 
-</body></html>
+
+<div style="position: fixed; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(59, 130, 246, 0.06), transparent 70%); pointer-events: none; transform: translate(-50%, -50%); z-index: 1; transition: opacity 0.3s; opacity: 0; mix-blend-mode: screen; left: 12px; top: 365px;"></div></body></html>
