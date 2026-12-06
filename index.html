@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LumaDeck — Windows 游戏启动器</title>
+    <meta name="description" content="LumaDeck 是一款为 Windows 打造的原生游戏启动器，自动聚合 Steam、Epic 与本地游戏，以卡片形式一键启动。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=20">
+</head>
+<body>
+
+    <!-- 启动动画层 -->
+    <div class="splash-screen" id="splash">
+        <div class="splash-bg">
+            <div class="splash-orb orb-1"></div>
+            <div class="splash-orb orb-2"></div>
+            <div class="splash-orb orb-3"></div>
+        </div>
+        <div class="splash-content">
+            <div class="splash-logo">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#3b82f6"></stop>
+                            <stop offset="50%" stop-color="#6366f1"></stop>
+                            <stop offset="100%" stop-color="#0ea5e9"></stop>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="40" cy="40" r="36" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226" id="logoCircle"></circle>
+                    <circle cx="40" cy="40" r="16" fill="url(#logoGrad)" opacity="0.8"></circle>
+                    <circle cx="40" cy="40" r="6" fill="#fff"></circle>
+                </svg>
+            </div>
+            <div class="splash-text">
+                <h1 class="splash-title">LUMADECK</h1>
+                <div class="splash-line"></div>
+                <p class="splash-sub">GAME LAUNCHER · WINDOWS</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主页面 -->
+    <div class="main-content visible" id="mainContent">
+
+        <!-- 导航栏 -->
+        <nav class="navbar" id="navbar">
+            <div class="nav-container">
+                <a href="#" class="nav-logo">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="14" stroke="url(#navGrad)" stroke-width="2"></circle>
+                        <circle cx="16" cy="16" r="6" fill="url(#navGrad)"></circle>
+                    </svg>
+                    <span>LUMADECK</span>
+                </a>
+                <div class="nav-links">
+                    <a href="#hero" class="nav-link active" data-tr="nav.home">首页</a>
+                    <a href="#features" class="nav-link" data-tr="nav.features">特性</a>
+                    <a href="#showcase" class="nav-link" data-tr="nav.showcase">界面</a>
+                    <a href="https://github.com/chenyuanbine/lumadeck-install/releases/download/v1.0.11/LumaDeck-win-x64-v1.0.11.zip" class="nav-link" download="" data-tr="nav.download">下载</a>
+                </div>
+                <a class="nav-cta is-hidden" href="https://github.com/chenyuanbine/lumadeck-install/releases/download/v1.0.11/LumaDeck-win-x64-v1.0.11.zip" download="" data-tr="nav.cta">立即下载</a>
+                <div class="nav-menu" id="navMenu">
+                    <button class="nav-menu-trigger" id="navMenuTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-label="菜单" data-tr-aria="nav.menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <div class="nav-dropdown" id="navDropdown" role="menu" hidden="">
+                        <div class="nav-dropdown-group">
+                            <span class="nav-dropdown-label" data-tr="nav.language">语言</span>
+                            <div class="lang-switch">
+                                <button type="button" class="lang-btn is-active" data-lang="zh" role="menuitemradio" aria-checked="true">中文</button>
+                                <button type="button" class="lang-btn" data-lang="en" role="menuitemradio" aria-checked="false">English</button>
+                            </div>
+                        </div>
+                        <a class="nav-dropdown-link" href="#" target="_blank" rel="noopener" data-tr="nav.moreWorks" data-replace-href="作者主页链接">进入作者主页</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-bg">
+                <div class="stars"></div>
+                <div class="stars stars-2" style="transform: translateY(0px);"></div>
+                <div class="stars stars-3" style="transform: translateY(0px);"></div>
+                <div class="hero-grid"></div>
+            </div>
+            <div class="hero-content" style="opacity: 1; transform: translateY(0px);">
+                <div class="hero-badge reveal visible">
+                    <span class="badge-dot"></span>
+                    <span data-tr="hero.badge">v1.0.11 正式发布 · Windows x64</span>
+                </div>
+                <h1 class="hero-title reveal visible" data-tr="hero.title" data-typed="1"><span class="char typed">把</span><span class="gradient-text"><span class="char typed">整</span><span class="char typed">个</span><span class="char typed">游</span><span class="char typed">戏</span><span class="char typed">库</span></span><br><span class="char typed">收</span><span class="char typed">进</span><span class="char typed">一</span><span class="char typed">块</span><span class="char char-space typed">&nbsp;</span><span class="char typed">D</span><span class="char typed">e</span><span class="char typed">c</span><span class="char typed">k</span><span class="type-caret" aria-hidden="true"></span></h1>
+                <p class="hero-desc reveal visible" data-tr="hero.desc">
+                    LumaDeck 是一款为 Windows 打造的原生游戏启动器。自动扫描 Steam、Epic
+                    与注册表里的游戏，以卡片形式集中呈现；点一下直接启动，也可以抽一张牌，让 Deck 决定今晚玩什么。
+                </p>
+                <div class="hero-actions reveal visible">
+                    <a class="btn btn-primary" href="https://github.com/chenyuanbine/lumadeck-install/releases/download/v1.0.11/LumaDeck-win-x64-v1.0.11.zip" download="">
+                        <span data-tr="hero.download">立即下载</span>
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 13a1 1 0 011 1v3a1 1 0 001 1h10a1 1 0 001-1v-3a1 1 0 112 0v3a3 3 0 01-3 3H5a3 3 0 01-3-3v-3a1 1 0 011-1zm7-12a1 1 0 011 1v9.586l2.293-2.293a1 1 0 011.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L9 11.586V2a1 1 0 011-1z" clip-rule="evenodd"></path></svg>
+                    </a>
+                    <button class="btn btn-secondary" id="openFeedback">
+                        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a9.06 9.06 0 01-2.347-.306c-.584.296-1.925.864-3.653 1.103a.5.5 0 01-.532-.66c.32-.919.53-1.86.53-2.14A6.535 6.535 0 012 10c0-3.866 3.582-7 8-7s8 3.134 8 7z" clip-rule="evenodd"></path></svg>
+                        <span data-tr="hero.feedback">问题反馈</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <div class="showcase-content">
+                <span class="section-tag reveal visible" data-tr="features.tag">核心特性</span>
+                <h2 class="section-title reveal visible" data-tr="features.title">为启动而生的<span class="gradient-text">桌面体验</span></h2>
+                <p class="section-desc reveal visible" data-tr="features.desc">不做商店，不塞广告，只把「打开游戏」这件事做到极致</p>
+                <div class="showcase-list">
+                    <div class="showcase-item reveal visible">
+                        <div class="item-num">01</div>
+                        <div class="item-content">
+                            <h4 data-tr="features.01.title">游戏库聚合</h4>
+                            <p data-tr="features.01.desc">自动扫描 Steam、Epic 与系统注册表，把散落在各处的游戏收进同一面 Deck</p>
+                        </div>
+                    </div>
+                    <div class="showcase-item reveal visible">
+                        <div class="item-num">02</div>
+                        <div class="item-content">
+                            <h4 data-tr="features.02.title">桌面 Reveal</h4>
+                            <p data-tr="features.02.desc">从桌面快捷方式直接展开 Deck，卡片以转场动画滑入，开场不再是黑屏等待</p>
+                        </div>
+                    </div>
+                    <div class="showcase-item reveal visible">
+                        <div class="item-num">03</div>
+                        <div class="item-content">
+                            <h4 data-tr="features.03.title">原生轻量</h4>
+                            <p data-tr="features.03.desc">基于 .NET 8 WPF 构建，内置运行时，解压即用；无账号、无广告、无后台驻留</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Showcase Section -->
+        <section class="showcase" id="showcase">
+            <div class="showcase-scene" aria-hidden="true">
+                <div class="planet planet-1"></div>
+                <div class="planet planet-2"></div>
+                <div class="planet planet-3"></div>
+                <div class="ring"></div>
+                <div class="asteroid asteroid-1"></div>
+                <div class="asteroid asteroid-2"></div>
+                <div class="asteroid asteroid-3"></div>
+            </div>
+            <div class="showcase-container">
+                <div class="showcase-content">
+                    <span class="section-tag reveal visible" data-tr="showcase.tag">界面与动效</span>
+                    <h2 class="section-title reveal visible" data-tr="showcase.title">每一处细节都<span class="gradient-text">为启动服务</span></h2>
+                    <p class="section-desc reveal visible" data-tr="showcase.desc">翻页、抽牌与启动三段动效各自独立播放，全程不缩放真实窗口</p>
+                    <div class="showcase-list">
+                        <div class="showcase-item reveal visible">
+                            <div class="item-num">01</div>
+                            <div class="item-content">
+                                <h4 data-tr="showcase.01.title">翻页转场</h4>
+                                <p data-tr="showcase.01.desc">整窗画面在桌面上横向压扁再展开，独立覆盖层播放，消除缩放真实窗口带来的卡顿</p>
+                            </div>
+                        </div>
+                        <div class="showcase-item reveal visible">
+                            <div class="item-num">02</div>
+                            <div class="item-content">
+                                <h4 data-tr="showcase.02.title">抽牌转盘</h4>
+                                <p data-tr="showcase.02.desc">776×268 长条窗口浮现在屏幕正中，卡片平移到停，扫一眼就能选定要玩的游戏</p>
+                            </div>
+                        </div>
+                        <div class="showcase-item reveal visible">
+                            <div class="item-num">03</div>
+                            <div class="item-content">
+                                <h4 data-tr="showcase.03.title">随机启动</h4>
+                                <p data-tr="showcase.03.desc">抽到的卡片带着启动提示平移滑入，交给 Deck 决定今晚玩什么</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="backToTop" aria-label="回到顶部" data-tr-aria="backToTop">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clip-rule="evenodd"></path></svg>
+    </button>
+
+    <!-- 问题反馈 -->
+    <div class="feedback-modal" id="feedbackModal" aria-hidden="true">
+        <div class="feedback-backdrop" data-close-feedback=""></div>
+        <button class="feedback-close" id="feedbackClose" aria-label="关闭反馈面板" data-tr-aria="fb.close">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+        </button>
+        <div class="feedback-panel" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+            <div class="feedback-head">
+                <span class="feedback-tag">FEEDBACK</span>
+                <h3 id="feedbackTitle" data-tr="fb.title">问题反馈</h3>
+                <p data-tr="fb.desc">遇到 Bug 或有新想法？告诉我们，帮助 LumaDeck 变得更好。</p>
+            </div>
+            <form class="feedback-form" id="feedbackForm" novalidate="">
+                <div class="feedback-chips" role="radiogroup" aria-label="反馈类型" data-tr-aria="fb.category">
+                    <button type="button" class="chip is-active" data-category="bug" role="radio" aria-checked="true" data-tr="fb.cat.bug">Bug 反馈</button>
+                    <button type="button" class="chip" data-category="idea" role="radio" aria-checked="false" data-tr="fb.cat.idea">功能建议</button>
+                    <button type="button" class="chip" data-category="other" role="radio" aria-checked="false" data-tr="fb.cat.other">其他</button>
+                </div>
+                <label class="feedback-field">
+                    <textarea id="feedbackMessage" maxlength="2000" rows="5" placeholder="描述一下你遇到的问题或想法…" data-tr-ph="fb.msg.placeholder" required=""></textarea>
+                    <span class="field-counter"><span id="feedbackCount">0</span>/2000</span>
+                </label>
+                <label class="feedback-field">
+                    <input type="email" id="feedbackEmail" maxlength="120" placeholder="邮箱（可选，方便回复你）" data-tr-ph="fb.email.placeholder">
+                </label>
+                <div class="feedback-field feedback-attach">
+                    <label class="attach-drop" for="feedbackFiles">
+                        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"></path></svg>
+                        <span data-tr="fb.attach">添加附件</span>
+                        <small data-tr="fb.attach.note">截图 / 日志 / 压缩包 · 最多 3 个 · 单个 ≤ 2MB</small>
+                    </label>
+                    <input type="file" id="feedbackFiles" accept="image/png,image/jpeg,image/webp,image/gif,text/plain,application/json,application/pdf,.zip,.log" multiple="" hidden="">
+                    <ul class="attach-list" id="feedbackAttachList"></ul>
+                </div>
+                <div class="feedback-actions">
+                    <span class="feedback-status" id="feedbackStatus" role="status" aria-live="polite"></span>
+                    <button type="submit" class="btn btn-primary" id="feedbackSubmit" style="">
+                        <span class="submit-indicator" id="feedbackIndicator" aria-hidden="true"></span>
+                        <span class="feedback-label" id="feedbackLabel" data-tr="fb.submit">提交反馈</span>
+                    </button>
+                </div>
+            </form>
+            <div class="feedback-success" id="feedbackSuccess" hidden="">
+                <svg class="success-check" viewBox="0 0 52 52" fill="none">
+                    <circle cx="26" cy="26" r="24" stroke="url(#checkGrad)" stroke-width="2"></circle>
+                    <path d="M15 27l7.5 7.5L37 19" stroke="url(#checkGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <defs>
+                        <linearGradient id="checkGrad" x1="0" y1="0" x2="52" y2="52">
+                            <stop offset="0%" stop-color="#3b82f6"></stop>
+                            <stop offset="100%" stop-color="#22d3ee"></stop>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h4 data-tr="fb.success.title">反馈已收到</h4>
+                <p data-tr="fb.success.desc">感谢你的反馈，我们会尽快处理并回复。</p>
+                <button class="btn btn-outline" id="feedbackDone" data-tr="fb.success.done">完成</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=20"></script>
+
+
+
+
+
+
+</body></html>
